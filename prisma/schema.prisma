@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Produto {
+  id           Int      @id @default(autoincrement())
+  nome         String   @unique
+  preco        Float
+  categoria    String
+  visibilidade Boolean @default(true)
+  horario_inicio      DateTime
+  horario_fim         DateTime
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  promos       Promo[]
+}
+
+model Promo {
+  id           Int      @id @default(autoincrement())
+  descricao    String
+  preco        Float
+  visibilidade Boolean @default(true)
+  dia_semana    String[] @default([])
+  horario_inicio      DateTime
+  horario_fim         DateTime
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  produto_id   Int
+  produto      Produto  @relation(fields: [produto_id], references: [id], onDelete: Cascade)
+}

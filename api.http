@@ -1,0 +1,87 @@
+@host = http://localhost:3000
+
+@baseUrl = http://localhost:3000
+
+@contentType = application/json
+
+###
+GET {{host}}
+Content-Type: {{contentType}}
+
+### Produtos
+GET {{baseUrl}}/api/produtos
+Content-Type: {{contentType}}
+
+###
+POST {{baseUrl}}/api/produtos
+Content-Type: {{contentType}}
+
+{
+  "nome": "Sorvete",
+  "preco": 7.50,
+  "categoria": "Sobremesa",
+  "visibilidade": true,
+  "horario_inicio": "11:00",
+  "horario_fim": "22:00"
+}
+
+###
+PUT {{baseUrl}}/api/produtos/11
+Content-Type: {{contentType}}
+
+{
+  "nome": "Sorvete",
+  "visibilidade": false
+}
+
+###
+DELETE {{baseUrl}}/api/produtos/11
+Content-Type: {{contentType}}
+
+###
+GET {{baseUrl}}/api/produtos/disponiveis
+Content-Type: {{contentType}}
+
+
+### Promoções
+GET {{baseUrl}}/api/promos
+Content-Type: {{contentType}}
+
+###
+POST {{baseUrl}}/api/promos
+Content-Type: {{contentType}}
+
+{
+  "descricao": "Promoção Cerveja em Dobro",
+  "preco": 14.50,
+  "visibilidade": true,
+  "dia_semana": ["Seg"],
+  "horario_inicio": "14:00",
+  "horario_fim": "16:00",
+  "produto_id": 8
+}
+
+###
+PUT {{baseUrl}}/api/promos/6
+Content-Type: {{contentType}}
+
+{
+  "preco": 20.00,
+  "visibilidade": true,
+  "dia_semana": ["Seg", "Qua"],
+  "horario_inicio": "08:00",
+  "horario_fim": "10:00"
+}
+
+###
+DELETE {{baseUrl}}/api/promos/6
+Content-Type: {{contentType}}
+
+###
+GET {{baseUrl}}/api/promos/disponiveis
+Content-Type: {{contentType}}
+
+### Cardápio
+GET {{baseUrl}}/api/cardapio
+Content-Type: {{contentType}}
+
